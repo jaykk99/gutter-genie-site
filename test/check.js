@@ -48,7 +48,7 @@ check('Christmas light hanging listed', html.includes('Christmas Light Hanging')
 check('roof snow removal listed', html.includes('Roof Snow Removal'));
 check('lights pricing shown', html.includes('$3 / ft') && html.includes('$6 / ft'));
 check('snow pricing shown', html.includes('$75 to $100 / hr') && html.includes('$150 to $350'));
-check('seasonal sms CTAs use +1 format', (html.match(/href="sms:\+12049720325\?body=/g) || []).length === 2);
+check('seasonal sms CTAs use +1 format', (html.match(/href="sms:\+12049720325\?body=/g) || []).length === 3);
 
 // --- charcoal/red theme (the restored design) ---
 check('charcoal background color', html.includes('#0A0B0D'));
