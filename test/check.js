@@ -4,7 +4,7 @@
 // which Jay restored on 2026-10-27. That design has no estimator, no FAQ
 // accordion and no JSON-LD, so this suite checks what the live page actually
 // promises: contact links, branding/theme, page structure, the seasonal
-// price cards (Christmas lights + roof snow removal), and the no-em-dash rule. Do not re-add estimator/JSON-LD checks unless the page
+// price cards (roof snow removal), and the no-em-dash rule. Do not re-add estimator/JSON-LD checks unless the page
 // gets those features back.
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -44,11 +44,10 @@ check('service areas list Winnipeg / Steinbach / Grunthal',
 
 // --- winter & holiday services (added Nov 2026) ---
 check('seasonal section present', html.includes('<section class="seasonal" id="seasonal"'));
-check('Christmas light hanging listed', html.includes('Christmas Light Hanging'));
+check('Christmas lights removed', !/christmas/i.test(html));
 check('roof snow removal listed', html.includes('Roof Snow Removal'));
-check('lights pricing shown', html.includes('$3 / ft') && html.includes('$6 / ft'));
 check('snow pricing shown', html.includes('$75 to $100 / hr') && html.includes('$150 to $350'));
-check('seasonal sms CTAs use +1 format', (html.match(/href="sms:\+12049720325\?body=/g) || []).length === 3);
+check('seasonal sms CTAs use +1 format', (html.match(/href="sms:\+12049720325\?body=/g) || []).length === 2);
 
 // --- charcoal/red theme (the restored design) ---
 check('charcoal background color', html.includes('#0A0B0D'));
